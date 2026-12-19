@@ -28,8 +28,9 @@
 ## check rect.color[] == "#00ff00".color
 ## ```
 ##
-## note: headless rendering uses an invisible X11 window to obtain an OpenGL context,
-## so on Linux it requires X11 (or XWayland) to be available
+## note: headless rendering uses an invisible window to obtain an OpenGL context.
+## On Linux it requires X11 (or XWayland). On macOS it uses Cocoa/NSOpenGLView.
+## On Windows it uses WinAPI.
 
 import pkg/pixie/images
 import ./testutils/[inputEmulation, headlessWindow, jsonDump]

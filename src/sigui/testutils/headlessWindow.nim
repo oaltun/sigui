@@ -6,9 +6,6 @@ import pkg/pixie/[images, imageloading]
 import ../[uiobj, uibase, window, windowCreation]
 import ../rendering/[current_backend]
 
-when defined(macosx):
-  {.error: "sigui/testutils requires an offscreen OpenGL context, which siwin does not provide for macOS yet".}
-
 
 #* ------------- headless window ------------- *#
 
@@ -67,8 +64,8 @@ proc newHeadlessUiWindow*(size = ivec2(800, 600)): HeadlessUiWindow =
   ## then components are laid out in `size / uiScale` logical pixels.
   ## no window appears on the screen
   if headlessGlobals == nil:
-    # siwin does not support offscreen contexts on wayland yet, use x11 (XWayland works fine)
-    headlessGlobals = newSiwinGlobals(x11)
+    # use default platform (x11 on linux, cocoa on macos, winapi on windows)
+    headlessGlobals = newSiwinGlobals()
 
   new result
 
